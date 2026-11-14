@@ -1,0 +1,29 @@
+{
+  "channel": "S-1",
+  "mission": "SMAP",
+  "intervals": [
+    [
+      5300,
+      5747
+    ]
+  ],
+  "classes": "[point]",
+  "train_shape": [
+    2818,
+    25
+  ],
+  "test_shape": [
+    7331,
+    25
+  ],
+  "fit_end": 1972,
+  "validation_end": 2395,
+  "calibration_end": 2818,
+  "telemetry_column": 0,
+  "command_features": 24,
+  "sha256": {
+    "labeled_anomalies.csv": "057ce2d6c8875982bf4e5404aefea14efdcbce413d80826d2b737c95b59b7539",
+    "train/S-1.npy": "196c8413ba0319ea6366273b1d558c07d87c286425e1611768fcb95df37fb309",
+    "test/S-1.npy": "76dbe1a9717b1fc4e6e7119883c4ccdf984764a1e8599b225a4241b67d043652"
+  }
+}

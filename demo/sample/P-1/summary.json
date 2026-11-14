@@ -1,0 +1,192 @@
+{
+  "channel": "P-1",
+  "mission": "SMAP",
+  "completed_utc": "2026-11-13T20:36:55.821291+00:00",
+  "metrics": {
+    "baseline": {
+      "point": {
+        "tp": 5,
+        "fp": 31,
+        "fn": 746,
+        "tn": 7473,
+        "precision": 0.1388888888888889,
+        "recall": 0.006657789613848202,
+        "f1": 0.012706480304955527
+      },
+      "event": {
+        "tp": 2,
+        "fp": 11,
+        "fn": 1,
+        "precision": 0.15384615384615385,
+        "recall": 0.6666666666666666,
+        "f1": 0.25
+      }
+    },
+    "lstm": {
+      "point": {
+        "tp": 14,
+        "fp": 10,
+        "fn": 737,
+        "tn": 7494,
+        "precision": 0.5833333333333334,
+        "recall": 0.018641810918774968,
+        "f1": 0.03612903225806452
+      },
+      "event": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4
+      }
+    }
+  },
+  "thresholds": {
+    "lstm": 0.41523258157108506,
+    "baseline": 3.433769332541304
+  },
+  "scoring_start": 250,
+  "scored_points": 8255,
+  "artifact_sha256": "a098ea5c240092048bb83fab21bd7002ea887d99064e8099ef473034db15264c",
+  "checkpoint_sha256": "406b7fe52d72625d5aebddf562239402f65c966526ac92e79378f5d0943a27b5",
+  "policies": {
+    "lstm": {
+      "upper": 0.41523258157108506,
+      "lower": 0.3564938006421948,
+      "enter_count": 3,
+      "release_count": 5,
+      "calibration_mean": 0.2683856292488595,
+      "calibration_std": 0.048948984107408514,
+      "sigma_multiplier": 3.0,
+      "quantile": 0.995,
+      "release_fraction": 0.6
+    },
+    "ewma_span": 30,
+    "causal": true,
+    "backfill": false
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.48553210178559475,
+      "validation_loss": 0.22035790789708185,
+      "seconds": 4.386212916986551
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2321008414368738,
+      "validation_loss": 0.18233692632197226,
+      "seconds": 4.233771707979031
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2118676635352048,
+      "validation_loss": 0.165541810806832,
+      "seconds": 4.254957041994203
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1984771797602827,
+      "validation_loss": 0.16704047438440078,
+      "seconds": 4.260748916945886
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1935845290056684,
+      "validation_loss": 0.15748714073074943,
+      "seconds": 4.285976124985609
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1894532671706243,
+      "validation_loss": 0.17455595088668877,
+      "seconds": 4.279283209005371
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.176753772016276,
+      "validation_loss": 0.152554684891225,
+      "seconds": 4.3211882910109125
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1747195150703192,
+      "validation_loss": 0.14686805811946188,
+      "seconds": 4.322916582983453
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.16937624368477952,
+      "validation_loss": 0.14847292327548955,
+      "seconds": 4.323951083002612
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.15914467359808357,
+      "validation_loss": 0.14601663218296873,
+      "seconds": 4.321503292012494
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.16468113427135078,
+      "validation_loss": 0.16226360319385397,
+      "seconds": 4.3308700830093585
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.1548043206334114,
+      "validation_loss": 0.14064883591127506,
+      "seconds": 4.339456207992043
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.15175869808616962,
+      "validation_loss": 0.14367774495392555,
+      "seconds": 4.335751041013282
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.15957281531935388,
+      "validation_loss": 0.1373982346528091,
+      "seconds": 4.341377792006824
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.1473269491202452,
+      "validation_loss": 0.13397826935464988,
+      "seconds": 4.348726166994311
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.14472939785231242,
+      "validation_loss": 0.14809058582423182,
+      "seconds": 4.346359500021208
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.14436347484588624,
+      "validation_loss": 0.14015736180225824,
+      "seconds": 4.411872791999485
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.14172915819693696,
+      "validation_loss": 0.14029387462443377,
+      "seconds": 4.349031666992232
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.13992639854550362,
+      "validation_loss": 0.1407463979278529,
+      "seconds": 4.350170666992199
+    }
+  ],
+  "training": {
+    "device": "cpu",
+    "training_seconds": 82.14412508392707,
+    "parameters": 86161,
+    "best_epoch": 15
+  },
+  "description": "Recorded LSTM and rolling baseline evaluation on the original three channels."
+}
