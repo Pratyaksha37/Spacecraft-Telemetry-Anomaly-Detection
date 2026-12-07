@@ -1,0 +1,343 @@
+{
+  "data": {
+    "csv_rows": 82,
+    "unique_channels": 81,
+    "smap_channels": 54,
+    "msl_channels": 27,
+    "labeled_intervals": 104,
+    "notes": {
+      "A-1": [
+        "flat telemetry in training data"
+      ],
+      "P-2": [
+        "2 label rows merged"
+      ],
+      "D-2": [
+        "flat telemetry in training data"
+      ],
+      "G-2": [
+        "flat telemetry in training data"
+      ],
+      "D-7": [
+        "flat telemetry in training data"
+      ],
+      "P-4": [
+        "flat telemetry in training data"
+      ],
+      "D-8": [
+        "flat telemetry in training data"
+      ],
+      "D-9": [
+        "flat telemetry in training data"
+      ],
+      "D-12": [
+        "flat telemetry in training data"
+      ],
+      "B-1": [
+        "flat telemetry in training data"
+      ],
+      "R-1": [
+        "flat telemetry in training data"
+      ],
+      "D-13": [
+        "flat telemetry in training data"
+      ],
+      "M-6": [
+        "flat telemetry in training data"
+      ],
+      "S-2": [
+        "flat telemetry in training data"
+      ],
+      "T-5": [
+        "flat telemetry in training data"
+      ],
+      "C-2": [
+        "flat telemetry in training data"
+      ],
+      "D-14": [
+        "flat telemetry in training data"
+      ]
+    }
+  },
+  "replica": {
+    "samples": 20590,
+    "anomaly_ratio": 0.13661971830985917,
+    "leak_rate": 0.9596891694997571,
+    "notebook_protocol": {
+      "logreg": {
+        "accuracy": 0.5857212238950947,
+        "precision": 0.15880597014925374,
+        "recall": 0.4724689165186501,
+        "f1": 0.23771224307417338,
+        "roc_auc": 0.5823349396567015,
+        "pr_auc": 0.20110598787577616
+      },
+      "random_forest": {
+        "accuracy": 0.9271491015055853,
+        "precision": 0.7593688362919132,
+        "recall": 0.6838365896980462,
+        "f1": 0.719626168224299,
+        "roc_auc": 0.9021251932959107,
+        "pr_auc": 0.7648877018476564
+      },
+      "hist_gb": {
+        "accuracy": 0.8970373967945605,
+        "precision": 0.6061068702290077,
+        "recall": 0.7051509769094139,
+        "f1": 0.6518883415435139,
+        "roc_auc": 0.8926343953054388,
+        "pr_auc": 0.7496955513104895
+      }
+    }
+  },
+  "engineered": {
+    "samples": 20263,
+    "n_features": 39,
+    "features": [
+      "mean",
+      "std",
+      "min",
+      "max",
+      "range",
+      "skew",
+      "kurtosis",
+      "energy",
+      "zero_crossings",
+      "z_mean",
+      "abs_z_mean",
+      "z_window_mean",
+      "log_std_ratio",
+      "z_max",
+      "z_min",
+      "frac_out_of_range",
+      "max_exceed",
+      "frac_novel_values",
+      "is_discrete",
+      "max_jump",
+      "change_rate_ratio",
+      "slope",
+      "res_mean",
+      "res_max",
+      "res_frac_3sd",
+      "nn_dist",
+      "cmd_activity_ratio",
+      "delta_prev_mean",
+      "nn_dist_lag1",
+      "nn_dist_run_max",
+      "res_mean_lag1",
+      "res_mean_run_max",
+      "abs_z_mean_lag1",
+      "abs_z_mean_run_max",
+      "nn_dist_stream_z",
+      "res_mean_stream_z",
+      "abs_z_mean_stream_z",
+      "log_std_ratio_stream_z",
+      "is_smap"
+    ],
+    "anomaly_ratio": 0.13660366184671568,
+    "notebook_protocol": {
+      "notebook_features": {
+        "random_forest": {
+          "accuracy": 0.9205526770293609,
+          "precision": 0.7274509803921568,
+          "recall": 0.6696750902527075,
+          "f1": 0.6973684210526315,
+          "roc_auc": 0.8988653797939175,
+          "pr_auc": 0.7411784409296964
+        }
+      },
+      "all_features": {
+        "random_forest": {
+          "accuracy": 0.9713792252652357,
+          "precision": 0.9543568464730291,
+          "recall": 0.8303249097472925,
+          "f1": 0.888030888030888,
+          "roc_auc": 0.9676346413570458,
+          "pr_auc": 0.9222540715137508
+        },
+        "extra_trees": {
+          "accuracy": 0.9694053787318037,
+          "precision": 0.9423868312757202,
+          "recall": 0.8267148014440433,
+          "f1": 0.8807692307692307,
+          "roc_auc": 0.9663176069903419,
+          "pr_auc": 0.9215797441254481
+        },
+        "hist_gb": {
+          "accuracy": 0.9671848013816926,
+          "precision": 0.9024856596558317,
+          "recall": 0.851985559566787,
+          "f1": 0.8765088207985144,
+          "roc_auc": 0.9687881426668578,
+          "pr_auc": 0.9276855063551754
+        }
+      }
+    }
+  },
+  "grouped_cv": {
+    "notebook RF, 9 features, thr 0.5": {
+      "accuracy": 0.6893352415733109,
+      "precision": 0.20115234705982038,
+      "recall": 0.4288294797687861,
+      "f1": 0.2738493482523936,
+      "roc_auc": 0.6450945522007114,
+      "pr_auc": 0.28849945456705595,
+      "events_detected": 97,
+      "events_total": 104,
+      "event_recall": 0.9326923076923077,
+      "alarms": 1561,
+      "false_alarms": 1276,
+      "alarm_precision": 0.1825752722613709,
+      "event_f1": 0.30537344593139176
+    },
+    "logreg, all features, tuned thr": {
+      "accuracy": 0.8530819720673148,
+      "precision": 0.46387832699619774,
+      "recall": 0.4848265895953757,
+      "f1": 0.4741211800035329,
+      "roc_auc": 0.788423044486699,
+      "pr_auc": 0.4728012295262296,
+      "events_detected": 79,
+      "events_total": 104,
+      "event_recall": 0.7596153846153846,
+      "alarms": 532,
+      "false_alarms": 413,
+      "alarm_precision": 0.2236842105263158,
+      "event_f1": 0.3455995882655687
+    },
+    "random_forest, all features, tuned thr": {
+      "accuracy": 0.8778068400532991,
+      "precision": 0.5532458059810358,
+      "recall": 0.5480491329479769,
+      "f1": 0.5506352087114338,
+      "roc_auc": 0.8569237267625598,
+      "pr_auc": 0.5223654722415115,
+      "events_detected": 92,
+      "events_total": 104,
+      "event_recall": 0.8846153846153846,
+      "alarms": 387,
+      "false_alarms": 208,
+      "alarm_precision": 0.4625322997416021,
+      "event_f1": 0.6074511250461084
+    },
+    "extra_trees, all features, tuned thr": {
+      "accuracy": 0.8460247742190199,
+      "precision": 0.44412698412698415,
+      "recall": 0.5054190751445087,
+      "f1": 0.47279486312943564,
+      "roc_auc": 0.8186409783472405,
+      "pr_auc": 0.4441450412467864,
+      "events_detected": 90,
+      "events_total": 104,
+      "event_recall": 0.8653846153846154,
+      "alarms": 440,
+      "false_alarms": 296,
+      "alarm_precision": 0.32727272727272727,
+      "event_f1": 0.474934036939314
+    },
+    "hist_gb, all features, tuned thr": {
+      "accuracy": 0.8894043330207768,
+      "precision": 0.6016981860285604,
+      "recall": 0.5632225433526011,
+      "f1": 0.5818249673446538,
+      "roc_auc": 0.8513041711339491,
+      "pr_auc": 0.617040175927954,
+      "events_detected": 92,
+      "events_total": 104,
+      "event_recall": 0.8846153846153846,
+      "alarms": 457,
+      "false_alarms": 261,
+      "alarm_precision": 0.4288840262582057,
+      "event_f1": 0.577689498302044
+    },
+    "unsupervised NN-distance (no labels)": {
+      "accuracy": 0.8108868380792578,
+      "precision": 0.34946236559139787,
+      "recall": 0.4461705202312139,
+      "f1": 0.39193906696286895,
+      "roc_auc": 0.6985659713675418,
+      "pr_auc": 0.2993221690286745,
+      "events_detected": 75,
+      "events_total": 104,
+      "event_recall": 0.7211538461538461,
+      "alarms": 432,
+      "false_alarms": 298,
+      "alarm_precision": 0.3101851851851852,
+      "event_f1": 0.4337879834254143
+    }
+  },
+  "best_by_spacecraft": {
+    "SMAP": {
+      "accuracy": 0.8984672121701048,
+      "precision": 0.6376228775692583,
+      "recall": 0.6000841042893188,
+      "f1": 0.6182842287694974,
+      "roc_auc": 0.8666731502672289,
+      "pr_auc": 0.6614502118043912,
+      "events_detected": 62,
+      "events_total": 68,
+      "event_recall": 0.9117647058823529,
+      "alarms": 358,
+      "false_alarms": 204,
+      "alarm_precision": 0.4301675977653631,
+      "event_f1": 0.5845475694869597
+    },
+    "MSL": {
+      "accuracy": 0.8353386043313854,
+      "precision": 0.37393767705382436,
+      "recall": 0.3384615384615385,
+      "f1": 0.3553162853297443,
+      "roc_auc": 0.7445389399537872,
+      "pr_auc": 0.30580277473260714,
+      "events_detected": 30,
+      "events_total": 36,
+      "event_recall": 0.8333333333333334,
+      "alarms": 99,
+      "false_alarms": 57,
+      "alarm_precision": 0.42424242424242425,
+      "event_f1": 0.5622489959839357
+    }
+  },
+  "importance": {
+    "res_mean_stream_z": 0.06330556394875277,
+    "nn_dist_run_max": 0.04472526257215311,
+    "res_mean_run_max": 0.04220971611184053,
+    "cmd_activity_ratio": 0.024071293849595297,
+    "energy": 0.019997613215582487,
+    "nn_dist_stream_z": 0.018144862764858005,
+    "delta_prev_mean": 0.014234596562157798,
+    "abs_z_mean_lag1": 0.012066073938375211,
+    "res_mean": 0.010724433645464704,
+    "min": 0.007153430325163556,
+    "nn_dist_lag1": 0.0066981244234600055,
+    "nn_dist": 0.00637165766633202,
+    "is_smap": 0.005464771436342719,
+    "mean": 0.004572892229731984,
+    "abs_z_mean_run_max": 0.0041137220074210275,
+    "change_rate_ratio": 0.003878017916297738,
+    "abs_z_mean_stream_z": 0.0024147124457121194,
+    "res_frac_3sd": 0.0018871868123102264,
+    "log_std_ratio": 0.0016400437683547376,
+    "std": 0.0009702650934047763,
+    "z_window_mean": 0.0007369595353642455,
+    "frac_out_of_range": 0.0006346770692193026,
+    "zero_crossings": 0.0005476705138459769,
+    "range": 0.0002951365124854499,
+    "max_exceed": 0.0002021967907572253,
+    "max": 0.00011816521009551106,
+    "log_std_ratio_stream_z": 2.8215812899634596e-05,
+    "max_jump": -0.00032797199277216914,
+    "is_discrete": -0.00032870863531295755,
+    "res_mean_lag1": -0.0006075094728258179,
+    "frac_novel_values": -0.0017551837854486662,
+    "res_max": -0.0020239988608776183,
+    "slope": -0.0031096490638653496,
+    "z_mean": -0.004834259817307207,
+    "kurtosis": -0.005566224105881723,
+    "abs_z_mean": -0.005989092756642023,
+    "z_max": -0.0061046257746988795,
+    "skew": -0.010278467012937087,
+    "z_min": -0.01359444889240935
+  },
+  "runtime_seconds": 138.1
+}

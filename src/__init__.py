@@ -1,1 +1,0 @@
-"""Spacecraft telemetry anomaly detection."""

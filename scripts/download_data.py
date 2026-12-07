@@ -1,73 +1,71 @@
-"""Download only requested original arrays; pin revisions and verify checksums on reuse."""
+"""Download the NASA SMAP/MSL telemetry anomaly dataset.
+
+The Kaggle dataset `patrickfleith/nasa-anomaly-detection-dataset-smap-msl` is a
+re-upload of the original Telemanom archive (Hundman et al., 2018). Kaggle
+needs an API token, so by default we pull the identical files from a public
+Hugging Face mirror pinned to a fixed revision. If you already downloaded the
+Kaggle zip, pass `--from-dir <unzipped folder>` instead.
+
+Layout produced under data/raw/:
+    labeled_anomalies.csv
+    train/<chan>.npy   (82 files)
+    test/<chan>.npy    (82 files)
+"""
+from __future__ import annotations
+
 import argparse
-from datetime import datetime, timezone
-import hashlib
-import json
+import csv
+import shutil
+import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import requests
-from src.config import load_config, write_json
+from urllib.request import urlopen
 
-HF_REPO = "appleparan/telemanom"
-
-
-def sha256(path: Path) -> str:
-    hasher = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(65536), b""):
-            hasher.update(block)
-    return hasher.hexdigest()
+REPO = "appleparan/telemanom"
+REVISION = "2d22e1061be83a88b7b9e48df35163d5147adc9d"
+BASE = f"https://huggingface.co/datasets/{REPO}/resolve/{REVISION}"
+ROOT = Path(__file__).resolve().parents[1] / "data" / "raw"
 
 
-def fetch(url: str, path: Path, expected: str | None = None) -> dict:
-    if path.exists():
-        if expected is None or sha256(path) != expected:
-            raise ValueError(f"Refusing unverified existing file: {path}")
-    else:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(path.suffix + ".part")
-        try:
-            with requests.get(url, stream=True, timeout=(20, 120)) as response:
-                response.raise_for_status()
-                with tmp.open("wb") as handle:
-                    for block in response.iter_content(65536):
-                        handle.write(block)
-            if expected and sha256(tmp) != expected:
-                raise ValueError(f"Checksum mismatch for {url}")
-            tmp.replace(path)
-        finally:
-            tmp.unlink(missing_ok=True)
-    return {"url": url, "sha256": sha256(path), "bytes": path.stat().st_size,
-            "downloaded_utc": datetime.now(timezone.utc).isoformat()}
+def _fetch(url: str, dest: Path) -> None:
+    if dest.exists() and dest.stat().st_size > 0:
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    with urlopen(url, timeout=120) as resp, tmp.open("wb") as fh:
+        shutil.copyfileobj(resp, fh)
+    tmp.replace(dest)
 
 
-def download(cfg: dict) -> dict:
-    root = Path(cfg["data"]["root"])
-    manifest_path = root / "manifest.json"
-    if manifest_path.exists():
-        manifest = json.loads(manifest_path.read_text())
-        if cfg["data"].get("source_revision") and manifest["revision"] != cfg["data"]["source_revision"]:
-            raise ValueError("Cached dataset revision differs from configured source_revision")
-    else:
-        revision = cfg["data"].get("source_revision")
-        if revision is None:
-            response = requests.get(f"https://huggingface.co/api/datasets/{HF_REPO}", timeout=30)
-            response.raise_for_status()
-            revision = response.json()["sha"]
-        manifest = {"repository": HF_REPO, "revision": revision, "files": {}}
-    # Labels are bundled in the same pinned mirror as the original numpy arrays.
-    paths = ["labeled_anomalies.csv"] + [f"{split}/{channel}.npy" for channel in cfg["channels"] for split in ["train", "test"]]
-    for rel in paths:
-        remote = rel if rel.endswith(".csv") else f"data/data/{rel}"
-        url = f"https://huggingface.co/datasets/{HF_REPO}/resolve/{manifest['revision']}/{remote}"
-        old = manifest["files"].get(rel)
-        entry = fetch(url, root / rel, old["sha256"] if old else None)
-        manifest["files"][rel] = old or entry
-        write_json(manifest_path, manifest)
-        print(f"Verified {rel}: {entry['bytes']:,} bytes", flush=True)
-    return manifest
+def _channels(csv_path: Path) -> list[str]:
+    with csv_path.open() as fh:
+        return [row["chan_id"] for row in csv.DictReader(fh)]
+
+
+def download(root: Path = ROOT) -> None:
+    labels = root / "labeled_anomalies.csv"
+    _fetch(f"{BASE}/labeled_anomalies.csv", labels)
+    jobs = [(f"{BASE}/data/data/{split}/{ch}.npy", root / split / f"{ch}.npy")
+            for ch in _channels(labels) for split in ("train", "test")]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(lambda job: _fetch(*job), jobs))
+    print(f"Dataset ready in {root} ({len(jobs)} arrays)")
+
+
+def copy_from(src: Path, root: Path = ROOT) -> None:
+    """Use a manually downloaded Kaggle copy (handles its nested data/data/ folder)."""
+    csv_path = next(src.rglob("labeled_anomalies.csv"))
+    root.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(csv_path, root / "labeled_anomalies.csv")
+    for split in ("train", "test"):
+        folder = next(p for p in src.rglob(split) if p.is_dir() and any(p.glob("*.npy")))
+        shutil.copytree(folder, root / split, dirs_exist_ok=True)
+    print(f"Copied dataset from {src} to {root}")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="configs/default.yaml")
-    download(load_config(parser.parse_args().config))
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--from-dir", type=Path, help="unzipped Kaggle dataset folder")
+    args = parser.parse_args()
+    copy_from(args.from_dir) if args.from_dir else download()
+    sys.exit(0)
