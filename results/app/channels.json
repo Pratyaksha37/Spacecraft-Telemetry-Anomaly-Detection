@@ -1,0 +1,1262 @@
+[
+ {
+  "chan_id": "P-1",
+  "spacecraft": "SMAP",
+  "n_test": 8505,
+  "n_train": 2872,
+  "n_commands": 24,
+  "intervals": [
+   [
+    2149,
+    2349
+   ],
+   [
+    3539,
+    3779
+   ],
+   [
+    4536,
+    4844
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "S-1",
+  "spacecraft": "SMAP",
+  "n_test": 7331,
+  "n_train": 2818,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5300,
+    5747
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-1",
+  "spacecraft": "SMAP",
+  "n_test": 8516,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5000,
+    5030
+   ],
+   [
+    5610,
+    6086
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-2",
+  "spacecraft": "SMAP",
+  "n_test": 8532,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5598,
+    6995
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-3",
+  "spacecraft": "SMAP",
+  "n_test": 8307,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5094,
+    8306
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-4",
+  "spacecraft": "SMAP",
+  "n_test": 8354,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5450,
+    8261
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-5",
+  "spacecraft": "SMAP",
+  "n_test": 8294,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5600,
+    5920
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-6",
+  "spacecraft": "SMAP",
+  "n_test": 8300,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5610,
+    5675
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-7",
+  "spacecraft": "SMAP",
+  "n_test": 8310,
+  "n_train": 2769,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5394,
+    5674
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-8",
+  "spacecraft": "SMAP",
+  "n_test": 8532,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5400,
+    6022
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-9",
+  "spacecraft": "SMAP",
+  "n_test": 8302,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5550,
+    5900
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-10",
+  "spacecraft": "SMAP",
+  "n_test": 8505,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5000,
+    5050
+   ],
+   [
+    5601,
+    5871
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-11",
+  "spacecraft": "SMAP",
+  "n_test": 8514,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5000,
+    5050
+   ],
+   [
+    5614,
+    5857
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-12",
+  "spacecraft": "SMAP",
+  "n_test": 8512,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5000,
+    5050
+   ],
+   [
+    5610,
+    6141
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "E-13",
+  "spacecraft": "SMAP",
+  "n_test": 8640,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5309,
+    5410
+   ],
+   [
+    5600,
+    5640
+   ],
+   [
+    6449,
+    6569
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "A-1",
+  "spacecraft": "SMAP",
+  "n_test": 8640,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4690,
+    4774
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "D-1",
+  "spacecraft": "SMAP",
+  "n_test": 8509,
+  "n_train": 2849,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5250,
+    8508
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "P-2",
+  "spacecraft": "SMAP",
+  "n_test": 8209,
+  "n_train": 2821,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5300,
+    6575
+   ]
+  ],
+  "notes": [
+   "2 label rows merged"
+  ]
+ },
+ {
+  "chan_id": "P-3",
+  "spacecraft": "SMAP",
+  "n_test": 8493,
+  "n_train": 2855,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5401,
+    6736
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-2",
+  "spacecraft": "SMAP",
+  "n_test": 8595,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4319,
+    8536
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "D-3",
+  "spacecraft": "SMAP",
+  "n_test": 8640,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5225,
+    8500
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-4",
+  "spacecraft": "SMAP",
+  "n_test": 8473,
+  "n_train": 2833,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5225,
+    8472
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "A-2",
+  "spacecraft": "SMAP",
+  "n_test": 7914,
+  "n_train": 2648,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4450,
+    4560
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "A-3",
+  "spacecraft": "SMAP",
+  "n_test": 8205,
+  "n_train": 2736,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4575,
+    4760
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "A-4",
+  "spacecraft": "SMAP",
+  "n_test": 8080,
+  "n_train": 2690,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4550,
+    4660
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "G-1",
+  "spacecraft": "SMAP",
+  "n_test": 8469,
+  "n_train": 2820,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4770,
+    4890
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "G-2",
+  "spacecraft": "SMAP",
+  "n_test": 7361,
+  "n_train": 2478,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4030,
+    4070
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "D-5",
+  "spacecraft": "SMAP",
+  "n_test": 7628,
+  "n_train": 2561,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4800,
+    4850
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-6",
+  "spacecraft": "SMAP",
+  "n_test": 7884,
+  "n_train": 2594,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4870,
+    4950
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-7",
+  "spacecraft": "SMAP",
+  "n_test": 7642,
+  "n_train": 2583,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4940,
+    7641
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "F-1",
+  "spacecraft": "SMAP",
+  "n_test": 8584,
+  "n_train": 2869,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5392,
+    5492
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "P-4",
+  "spacecraft": "SMAP",
+  "n_test": 7783,
+  "n_train": 2609,
+  "n_commands": 24,
+  "intervals": [
+   [
+    950,
+    1080
+   ],
+   [
+    2150,
+    2350
+   ],
+   [
+    4770,
+    4880
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "G-3",
+  "spacecraft": "SMAP",
+  "n_test": 7907,
+  "n_train": 2624,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4200,
+    4250
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "T-1",
+  "spacecraft": "SMAP",
+  "n_test": 8612,
+  "n_train": 2875,
+  "n_commands": 24,
+  "intervals": [
+   [
+    2399,
+    3898
+   ],
+   [
+    6550,
+    6585
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "T-2",
+  "spacecraft": "SMAP",
+  "n_test": 8625,
+  "n_train": 2855,
+  "n_commands": 24,
+  "intervals": [
+   [
+    6840,
+    8624
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-8",
+  "spacecraft": "SMAP",
+  "n_test": 7874,
+  "n_train": 2602,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4370,
+    4420
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "D-9",
+  "spacecraft": "SMAP",
+  "n_test": 7406,
+  "n_train": 2583,
+  "n_commands": 24,
+  "intervals": [
+   [
+    6250,
+    7405
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "F-2",
+  "spacecraft": "SMAP",
+  "n_test": 8626,
+  "n_train": 2861,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5669,
+    8625
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "G-4",
+  "spacecraft": "SMAP",
+  "n_test": 7632,
+  "n_train": 2551,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4690,
+    4720
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "T-3",
+  "spacecraft": "SMAP",
+  "n_test": 8579,
+  "n_train": 2876,
+  "n_commands": 24,
+  "intervals": [
+   [
+    2098,
+    2180
+   ],
+   [
+    5200,
+    5300
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-11",
+  "spacecraft": "SMAP",
+  "n_test": 7431,
+  "n_train": 2611,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4270,
+    4330
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-12",
+  "spacecraft": "SMAP",
+  "n_test": 7918,
+  "n_train": 312,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5178,
+    7917
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "B-1",
+  "spacecraft": "SMAP",
+  "n_test": 8044,
+  "n_train": 2435,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5060,
+    5130
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "G-6",
+  "spacecraft": "SMAP",
+  "n_test": 8640,
+  "n_train": 2881,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5600,
+    5700
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "G-7",
+  "spacecraft": "SMAP",
+  "n_test": 8029,
+  "n_train": 2446,
+  "n_commands": 24,
+  "intervals": [
+   [
+    3650,
+    3750
+   ],
+   [
+    5050,
+    5100
+   ],
+   [
+    7560,
+    7675
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "P-7",
+  "spacecraft": "SMAP",
+  "n_test": 8071,
+  "n_train": 2853,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4950,
+    6600
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "R-1",
+  "spacecraft": "SMAP",
+  "n_test": 7244,
+  "n_train": 2874,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4510,
+    4590
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "A-5",
+  "spacecraft": "SMAP",
+  "n_test": 4693,
+  "n_train": 705,
+  "n_commands": 24,
+  "intervals": [
+   [
+    2750,
+    2800
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "A-6",
+  "spacecraft": "SMAP",
+  "n_test": 4453,
+  "n_train": 682,
+  "n_commands": 24,
+  "intervals": [
+   [
+    1890,
+    1930
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "A-7",
+  "spacecraft": "SMAP",
+  "n_test": 8631,
+  "n_train": 2879,
+  "n_commands": 24,
+  "intervals": [
+   [
+    6200,
+    8600
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-13",
+  "spacecraft": "SMAP",
+  "n_test": 7663,
+  "n_train": 1490,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5070,
+    5230
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "A-8",
+  "spacecraft": "SMAP",
+  "n_test": 8375,
+  "n_train": 762,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4569,
+    8374
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "A-9",
+  "spacecraft": "SMAP",
+  "n_test": 8434,
+  "n_train": 762,
+  "n_commands": 24,
+  "intervals": [
+   [
+    4569,
+    8433
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "F-3",
+  "spacecraft": "SMAP",
+  "n_test": 8376,
+  "n_train": 2880,
+  "n_commands": 24,
+  "intervals": [
+   [
+    5600,
+    5640
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "M-6",
+  "spacecraft": "MSL",
+  "n_test": 2049,
+  "n_train": 1565,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1850,
+    2030
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "M-1",
+  "spacecraft": "MSL",
+  "n_test": 2277,
+  "n_train": 2209,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1110,
+    2250
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "M-2",
+  "spacecraft": "MSL",
+  "n_test": 2277,
+  "n_train": 2208,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1110,
+    2250
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "S-2",
+  "spacecraft": "MSL",
+  "n_test": 1827,
+  "n_train": 926,
+  "n_commands": 54,
+  "intervals": [
+   [
+    900,
+    910
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "P-10",
+  "spacecraft": "MSL",
+  "n_test": 6100,
+  "n_train": 4308,
+  "n_commands": 54,
+  "intervals": [
+   [
+    4590,
+    4720
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "T-4",
+  "spacecraft": "MSL",
+  "n_test": 2217,
+  "n_train": 2272,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1172,
+    1240
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "T-5",
+  "spacecraft": "MSL",
+  "n_test": 2218,
+  "n_train": 2272,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1200,
+    1225
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "F-7",
+  "spacecraft": "MSL",
+  "n_test": 5054,
+  "n_train": 2511,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1250,
+    1450
+   ],
+   [
+    2670,
+    2790
+   ],
+   [
+    3325,
+    3425
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "M-3",
+  "spacecraft": "MSL",
+  "n_test": 2127,
+  "n_train": 2037,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1250,
+    1500
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "M-4",
+  "spacecraft": "MSL",
+  "n_test": 2038,
+  "n_train": 2076,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1250,
+    1500
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "M-5",
+  "spacecraft": "MSL",
+  "n_test": 2303,
+  "n_train": 2032,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1250,
+    1550
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "P-15",
+  "spacecraft": "MSL",
+  "n_test": 2856,
+  "n_train": 3682,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1390,
+    1410
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "C-1",
+  "spacecraft": "MSL",
+  "n_test": 2264,
+  "n_train": 2158,
+  "n_commands": 54,
+  "intervals": [
+   [
+    550,
+    750
+   ],
+   [
+    2100,
+    2210
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "C-2",
+  "spacecraft": "MSL",
+  "n_test": 2051,
+  "n_train": 764,
+  "n_commands": 54,
+  "intervals": [
+   [
+    290,
+    390
+   ],
+   [
+    1540,
+    1575
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "T-12",
+  "spacecraft": "MSL",
+  "n_test": 2430,
+  "n_train": 1145,
+  "n_commands": 54,
+  "intervals": [
+   [
+    630,
+    750
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "T-13",
+  "spacecraft": "MSL",
+  "n_test": 2430,
+  "n_train": 1145,
+  "n_commands": 54,
+  "intervals": [
+   [
+    690,
+    790
+   ],
+   [
+    1900,
+    2050
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "F-4",
+  "spacecraft": "MSL",
+  "n_test": 3422,
+  "n_train": 2244,
+  "n_commands": 54,
+  "intervals": [
+   [
+    2700,
+    2770
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "F-5",
+  "spacecraft": "MSL",
+  "n_test": 3922,
+  "n_train": 2598,
+  "n_commands": 54,
+  "intervals": [
+   [
+    3550,
+    3700
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-14",
+  "spacecraft": "MSL",
+  "n_test": 2625,
+  "n_train": 3675,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1630,
+    1650
+   ],
+   [
+    1800,
+    2000
+   ]
+  ],
+  "notes": [
+   "flat telemetry in training data"
+  ]
+ },
+ {
+  "chan_id": "T-9",
+  "spacecraft": "MSL",
+  "n_test": 1096,
+  "n_train": 439,
+  "n_commands": 54,
+  "intervals": [
+   [
+    780,
+    810
+   ],
+   [
+    890,
+    970
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "P-14",
+  "spacecraft": "MSL",
+  "n_test": 6100,
+  "n_train": 2880,
+  "n_commands": 54,
+  "intervals": [
+   [
+    4575,
+    4755
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "T-8",
+  "spacecraft": "MSL",
+  "n_test": 1519,
+  "n_train": 748,
+  "n_commands": 54,
+  "intervals": [
+   [
+    870,
+    930
+   ],
+   [
+    1330,
+    1370
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "P-11",
+  "spacecraft": "MSL",
+  "n_test": 3535,
+  "n_train": 3969,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1238,
+    1344
+   ],
+   [
+    1778,
+    1898
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-15",
+  "spacecraft": "MSL",
+  "n_test": 2158,
+  "n_train": 2074,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1500,
+    2140
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "D-16",
+  "spacecraft": "MSL",
+  "n_test": 2191,
+  "n_train": 1451,
+  "n_commands": 54,
+  "intervals": [
+   [
+    600,
+    1250
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "M-7",
+  "spacecraft": "MSL",
+  "n_test": 2156,
+  "n_train": 1587,
+  "n_commands": 54,
+  "intervals": [
+   [
+    940,
+    1040
+   ]
+  ],
+  "notes": []
+ },
+ {
+  "chan_id": "F-8",
+  "spacecraft": "MSL",
+  "n_test": 2487,
+  "n_train": 3342,
+  "n_commands": 54,
+  "intervals": [
+   [
+    1950,
+    2486
+   ]
+  ],
+  "notes": []
+ }
+]

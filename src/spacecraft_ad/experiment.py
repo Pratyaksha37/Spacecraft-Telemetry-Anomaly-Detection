@@ -193,6 +193,8 @@ def main() -> None:
     (RESULTS / "metrics.json").write_text(json.dumps(report, indent=2, default=float))
     from .report import write_report
     write_report(report, df, best_prob, best_pred)
+    from .export import export
+    export()  # small bundle for the Streamlit dashboard
     print("finished in", report["runtime_seconds"], "s")
 
 

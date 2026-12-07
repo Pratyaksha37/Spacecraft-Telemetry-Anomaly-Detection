@@ -5,3 +5,4 @@ data/
 results/oof_*.npy
 *.mp4
 .DS_Store
+.claude/

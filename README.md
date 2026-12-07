@@ -21,13 +21,36 @@ samples with a training window. Its 0.715 F1 drops to 0.274 when the model has t
 work on sensors it has not seen. The leakage-free protocol is the one that matters; full
 tables are in [results/RESULTS.md](results/RESULTS.md).
 
+## Dashboard
+
+```bash
+streamlit run streamlit_app.py
+```
+
+There are four tabs:
+- **Overview**: headline metrics against the notebook under both protocols.
+- **Channel explorer**: any of the 81 channels, with telemetry, expert labels, alarms and the anomaly probability. A custom threshold slider updates every metric.
+- **Model comparison**: tables for all models.
+- **Features & data**: feature importance and the cleaning steps.
+
+The dashboard reads only `results/` (under 1 MB), so it runs without the raw dataset.
+
+### Deploy (Streamlit Community Cloud, free)
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
+2. Click **Create app**, choose this repository, branch `main`, and main file `streamlit_app.py`.
+3. Click **Deploy**. Dependencies install from `requirements.txt`, and the app redeploys on every push.
+
+Vercel isn't suitable: Streamlit needs a long-running server with websockets. Hugging Face Spaces, Render and
+Railway also work.
+
 ## Quick start
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m scripts.download_data          # ~55 MB, 82 train + 82 test arrays + labels
-python -m src.spacecraft_ad.experiment   # ~2 min on a laptop CPU; writes results/
+python -m src.spacecraft_ad.experiment   # ~2 min on a laptop CPU; writes results/ and the dashboard bundle
 pytest -q
 ```
 
@@ -65,6 +88,8 @@ src/spacecraft_ad/
   experiment.py              every experiment -> results/
   tune.py                    grouped random search
   report.py                  RESULTS.md and figures
+  export.py                  data bundle for the dashboard (results/app/)
+streamlit_app.py             Streamlit dashboard
 tests/                       unit tests (labels, windows, causality, metrics)
 results/                     metrics.json, RESULTS.md, tuning.json, figures
 ```
