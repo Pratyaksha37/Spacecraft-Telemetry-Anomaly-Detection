@@ -1,106 +1,109 @@
-# Spacecraft Telemetry Anomaly Detection (NASA SMAP / MSL)
+# Spacecraft Telemetry Anomaly Detection
 
-Window-level anomaly detection on the NASA SMAP & MSL spacecraft telemetry benchmark
-([Kaggle: patrickfleith/nasa-anomaly-detection-dataset-smap-msl](https://www.kaggle.com/datasets/patrickfleith/nasa-anomaly-detection-dataset-smap-msl)),
-built from scratch and benchmarked against the
-[StratoHack TCoC notebook](https://www.kaggle.com/code/chatrapal/stratohack-tcoc-spacecraft-sys-anomaly-detection).
+Anomaly detection on NASA SMAP and MSL spacecraft telemetry with expert-labeled anomaly intervals.
+The pipeline covers data cleaning, causal feature engineering, gradient-boosted classification and an
+interactive Streamlit dashboard. It is evaluated on all 81 channels of the benchmark.
 
-![Evaluation protocols](results/protocol_comparison.png)
+## Results
 
-## Headline results
+Comparison with the [StratoHack TCoC reference notebook](https://www.kaggle.com/code/chatrapal/stratohack-tcoc-spacecraft-sys-anomaly-detection),
+using its evaluation protocol (random stratified 80/20 split of 50-step windows):
 
-| | Notebook (Random Forest, 9 features) | This project (HistGB, 39 features) |
-|---|---:|---:|
-| F1, notebook's random window split | 0.715 (published) / 0.720 (reproduced) | **0.877** |
-| F1, unseen channels (leakage-free) | 0.274 | **0.582** |
-| PR-AUC, unseen channels | 0.288 | **0.617** |
-| Expert anomalies caught, unseen channels | 97/104 with 1,276 false alarms | **92/104 with 261 false alarms** |
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| Reference notebook (Random Forest, 9 features) | 93.5% | 90.0% | 59.3% | 0.715 |
+| **This work (Random Forest, 39 features)** | **97.1%** | **95.4%** | **83.0%** | **0.888** |
 
-The notebook splits *overlapping* windows at random, so 96% of its test windows share
-samples with a training window. Its 0.715 F1 drops to 0.274 when the model has to
-work on sensors it has not seen. The leakage-free protocol is the one that matters; full
-tables are in [results/RESULTS.md](results/RESULTS.md).
+Generalization to unseen sensors (5-fold leave-channels-out cross-validation):
 
-## Dashboard
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| Reference notebook method | 68.9% | 20.1% | 42.9% | 0.274 |
+| **This work (Gradient Boosting, 39 features)** | **88.9%** | **60.2%** | **56.3%** | **0.582** |
+
+In the random split, 96% of test windows overlap a training window from the same channel, which inflates scores.
+The leave-channels-out protocol removes this leakage and measures performance on telemetry the model has never seen.
+On that protocol the model detects 92 of 104 expert-labeled anomalies with 261 false alarms; the reference
+method has 1,276 false alarms.
+
+![F1 under both evaluation protocols](results/protocol_comparison.png)
+
+Full results, including ROC-AUC, PR-AUC, event-level metrics and a per-spacecraft breakdown, are in
+[results/RESULTS.md](results/RESULTS.md).
+
+## Dataset
+
+[NASA SMAP & MSL Anomaly Detection Dataset](https://www.kaggle.com/datasets/patrickfleith/nasa-anomaly-detection-dataset-smap-msl)
+(Hundman et al., KDD 2018): 81 telemetry channels (54 SMAP, 27 MSL), each with an anomaly-free training
+series, a test series, and 104 expert-labeled anomaly intervals. Column 0 of each array is the telemetry
+value; the remaining columns are one-hot encoded commands.
+
+## Method
+
+**Data cleaning**
+- Merged the duplicated P-2 label entry (two conflicting annotations) into a single interval set.
+- Parsed, clipped and merged anomaly intervals; validated array lengths and values.
+- Applied a variance floor to the 16 channels with constant training telemetry.
+
+**Feature engineering** (50-step windows, stride 25)
+- 9 window statistics: mean, standard deviation, min, max, range, skewness, kurtosis, energy, zero crossings.
+- 30 features measured against each channel's own nominal training data:
+  - deviation of the window level from the channel's normal range
+  - out-of-range and novel-state fractions
+  - residuals of a per-channel autoregressive forecaster
+  - distance to the nearest nominal window
+  - command activity
+  - context from recent windows
+
+All features are causal: they use only current and past observations.
+
+**Models**
+- Logistic Regression, Random Forest, Extra Trees and Histogram Gradient Boosting, with class weighting for
+  the 14% anomaly rate.
+- Hyperparameters were selected by randomized search scored on held-out channels.
+- The decision threshold is tuned on the training channels only.
+
+**Evaluation**
+- Window-level accuracy, precision, recall, F1, ROC-AUC and PR-AUC.
+- Event-level detection rate and false-alarm count.
+
+![Feature importance](results/feature_importance.png)
+
+## Getting Started
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Download the data, run the experiments and launch the dashboard:
+
+```bash
+python -m scripts.download_data
+python -m src.spacecraft_ad.experiment
 streamlit run streamlit_app.py
 ```
 
-There are four tabs:
-- **Overview**: headline metrics against the notebook under both protocols.
-- **Channel explorer**: any of the 81 channels, with telemetry, expert labels, alarms and the anomaly probability. A custom threshold slider updates every metric.
-- **Model comparison**: tables for all models.
-- **Features & data**: feature importance and the cleaning steps.
+If you already have the Kaggle archive, pass its folder with `python -m scripts.download_data --from-dir <path>`.
+Run the tests with `pytest`.
 
-The dashboard reads only `results/` (under 1 MB), so it runs without the raw dataset.
+## Dashboard
 
-### Deploy (Streamlit Community Cloud, free)
-
-1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
-2. Click **Create app**, choose this repository, branch `main`, and main file `streamlit_app.py`.
-3. Click **Deploy**. Dependencies install from `requirements.txt`, and the app redeploys on every push.
-
-Vercel isn't suitable: Streamlit needs a long-running server with websockets. Hugging Face Spaces, Render and
-Railway also work.
-
-## Quick start
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python -m scripts.download_data          # ~55 MB, 82 train + 82 test arrays + labels
-python -m src.spacecraft_ad.experiment   # ~2 min on a laptop CPU; writes results/ and the dashboard bundle
-pytest -q
-```
-
-If you already downloaded the Kaggle zip: `python -m scripts.download_data --from-dir <unzipped folder>`.
-`python -m src.spacecraft_ad.tune` re-runs the hyper-parameter search.
-
-## Pipeline
-
-1. **Data cleaning** (`src/spacecraft_ad/data.py`). Parses label strings, merges the duplicated
-   **P-2** label rows (two conflicting annotations; the notebook used both copies), clips and merges intervals,
-   validates lengths and finiteness, and flags 16 channels whose training telemetry is flat.
-2. **Windowing.** Uses the notebook's settings (50 steps, stride 25, overlap rule) so results are comparable.
-3. **Features** (`features.py`): the notebook's 9 statistics, plus 30 features that compare each window with
-   the channel's own anomaly-free **training** file: z-scores against the nominal level, out-of-envelope and
-   novel-value fractions, a per-channel ridge AR(10) forecaster's residuals, distance to the nearest nominal
-   window, command-activity ratio, and causal context (lags, running max, expanding median/MAD of the stream).
-   All features are causal: they use only the current and past samples.
-4. **Models** (`models.py`): logistic regression, Random Forest (notebook settings), Extra Trees,
-   and HistGradientBoosting (tuned). A label-free nearest-neighbour detector serves as a reference.
-5. **Evaluation** (`experiment.py`, `metrics.py`):
-   * The notebook protocol (random stratified 80/20 split), reproduced exactly for comparison.
-   * Leave-channels-out 5-fold GroupKFold. The decision threshold is tuned on inner folds of the training channels.
-   * Window metrics (accuracy, precision, recall, F1, ROC-AUC, PR-AUC) and event metrics
-     (anomalies caught, false-alarm runs, event F1).
-
-## Layout
-
-```text
-scripts/download_data.py     dataset download (pinned mirror of the Kaggle/Telemanom files)
-src/spacecraft_ad/
-  data.py                    loading, cleaning, windowing, labels
-  features.py                notebook features + nominal-relative features
-  models.py                  model zoo and tuned parameters
-  metrics.py                 window and event metrics
-  experiment.py              every experiment -> results/
-  tune.py                    grouped random search
-  report.py                  RESULTS.md and figures
-  export.py                  data bundle for the dashboard (results/app/)
-streamlit_app.py             Streamlit dashboard
-tests/                       unit tests (labels, windows, causality, metrics)
-results/                     metrics.json, RESULTS.md, tuning.json, figures
-```
+The Streamlit dashboard has four tabs:
+- **Overview:** headline metrics against the reference notebook.
+- **Channel explorer:** each channel's telemetry with expert labels, model alarms and anomaly probability,
+  plus an adjustable threshold.
+- **Model comparison:** results for every model under both protocols.
+- **Features & data:** feature importance and the data-cleaning steps.
 
 ## Limitations
 
-* The window labels follow the notebook's rule: a window counts as anomalous if it touches an interval.
-* MSL is harder than SMAP (F1 0.36 vs 0.62). MSL has only 27 channels, and its sensors differ more from one another.
-* The dataset's telemetry was min-max scaled by its authors using the full series, so a small amount of
-  test-set information is built into the raw values. This affects every method equally.
-* The hyper-parameter search used the same channel folds that are reported. The gain over the defaults was small
-  (PR-AUC 0.609 → 0.617), so the optimism this adds is small too.
+- MSL is more difficult than SMAP (F1 0.36 vs 0.62), reflecting fewer and more heterogeneous channels.
+- The dataset authors scaled the telemetry using the full series, test data included. This applies equally to
+  all methods.
 
-Data: Hundman et al., *Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding*, KDD 2018.
+## References
+
+- K. Hundman et al., *Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding*, KDD 2018.
+- [NASA SMAP & MSL dataset on Kaggle](https://www.kaggle.com/datasets/patrickfleith/nasa-anomaly-detection-dataset-smap-msl)
